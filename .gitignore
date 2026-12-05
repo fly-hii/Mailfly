@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+
+# builds
+dist/
+.next/
+out/
+build/
+.turbo/
+.expo/
+web-build/
+*.tsbuildinfo
+next-env.d.ts
+
+# env and secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+
+# terraform
+infra/terraform/**/.terraform/
+infra/terraform/**/*.tfstate
+infra/terraform/**/*.tfstate.*
+infra/terraform/**/*.tfvars
+!infra/terraform/**/*.tfvars.example
+
+# logs and OS files
+*.log
+.DS_Store
+coverage/
