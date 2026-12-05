@@ -1,0 +1,10 @@
+{
+  "extends": "@mailfly/tsconfig/node.json",
+  "include": [
+    "src"
+  ],
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src"
+  }
+}

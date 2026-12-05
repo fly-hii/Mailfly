@@ -1,0 +1,33 @@
+# Local development dependencies. Start with: pnpm dev:deps
+# These are for laptops only. Never expose them to the internet.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: mailfly
+      POSTGRES_PASSWORD: mailfly
+      POSTGRES_DB: mailfly
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  # GreenMail: a throwaway SMTP and IMAP server for testing the Mail API locally
+  # without touching the real mailcow. Any user/password logs in.
+  greenmail:
+    image: greenmail/standalone:latest
+    environment:
+      GREENMAIL_OPTS: >-
+        -Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imap
+        -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.auth.disabled
+    ports:
+      - "3025:3025" # SMTP
+      - "3143:3143" # IMAP
+
+volumes:
+  postgres-data:

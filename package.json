@@ -1,0 +1,21 @@
+{
+  "name": "mailfly",
+  "private": true,
+  "description": "Mailfly: branded business email (and later chat, calls and meetings) by Flyhii Solutions Private Limited",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "dev:deps": "docker compose -f infra/docker/docker-compose.dev.yml up -d",
+    "dev:deps:down": "docker compose -f infra/docker/docker-compose.dev.yml down"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13"
+  }
+}
